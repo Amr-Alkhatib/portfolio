@@ -1,7 +1,7 @@
 import { useLang, html, plain } from '../i18n.jsx';
 import SplitText from '../bits/SplitText.jsx';
 import SpotlightCard from '../bits/SpotlightCard.jsx';
-import { MockVisually, MockWanderly, MockEmi, MockTruckOps, MockPitchRoom } from '../mocks/Mocks.jsx';
+import { MockVisually, MockWanderly, MockEmi, MockJobAgent, MockTruckOps, MockPitchRoom } from '../mocks/Mocks.jsx';
 
 const Out = () => <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>;
 const Code = () => <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg>;
@@ -16,6 +16,9 @@ const PROJECTS = [
   { name: 'Emi', bar: 'e.bar', Mock: MockEmi, award: 'e.chip', date: 'date.nov26', summary: 'e.summary',
     blocks: [['blk.problem', 'e.problem'], ['blk.built', 'e.built'], ['blk.hard', 'e.hard'], ['blk.speed', 'e.speed'], ['blk.mine', 'e.mine']],
     stack: ['Python', 'Gemini API', 'faster-whisper', 'Claude Code', 'pywebview', 'Edge TTS', 'Windows APIs', 'pytest'], code: 'https://github.com/Amr-Alkhatib/Emi' },
+  { name: 'jobagent3mr', bar: 'j.bar', Mock: MockJobAgent, award: 'e.chip', date: 'date.dec26', summary: 'j.summary',
+    blocks: [['blk.problem', 'j.problem'], ['blk.built', 'j.built'], ['blk.hard', 'j.hard'], ['blk.safe', 'j.safe'], ['blk.mine', 'j.mine']],
+    stack: ['Python', 'Claude Code', 'Playwright', 'httpx', 'SQLite', 'IMAP / SMTP', 'keyring', 'pytest', 'GitHub Actions'], code: 'https://github.com/Amr-Alkhatib/jobagent3mr' },
   { name: 'TruckOps', url: 'truckops03.lovable.app', Mock: MockTruckOps, award: null, awardText: 'TUM Business Game', date: 'date.oct26', summary: 't.summary',
     blocks: [['blk.problem', 't.problem'], ['blk.does', 't.built'], ['blk.hard', 't.hard'], ['blk.mine', 't.mine']], small: 'small.partner',
     stack: ['React', 'TypeScript', 'TanStack Start', 'Supabase', 'Drizzle', 'OSRM', 'Vitest', 'Lovable'], open: ['https://truckops03.lovable.app/', 't.cta'], code: 'https://github.com/Amr-Alkhatib/truckops03' },

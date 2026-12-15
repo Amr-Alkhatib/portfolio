@@ -103,7 +103,7 @@ function Explorer() {
   );
 }
 
-const ROWS = [['2026', 'm.r9s', 'm.r9w', 'e.chip'], ['2026', 'm.r1s', 'm.r1w', null, 'TUM Business Game'], ['2026', 'm.r2s', 'm.r2w', null, 'TUM Business Game'], ['2026', 'm.r8s', 'm.r8w', 'w.chip'], ['2026', 'm.r3s', 'm.r3w', 'm.r3r'],
+const ROWS = [['2026', 'm.r10s', 'm.r10w', 'e.chip'], ['2026', 'm.r9s', 'm.r9w', 'e.chip'], ['2026', 'm.r1s', 'm.r1w', null, 'TUM Business Game'], ['2026', 'm.r2s', 'm.r2w', null, 'TUM Business Game'], ['2026', 'm.r8s', 'm.r8w', 'w.chip'], ['2026', 'm.r3s', 'm.r3w', 'm.r3r'],
   ['2025', 'm.r4s', 'm.r4w', 'rec.tom'], ['2022', 'm.r5s', 'm.r5w', 'm.r5r'], ['2022', 'm.r6s', 'm.r6w', 'm.r6r'], ['2021', 'm.r7s', 'm.r7w', 'm.r7r']];
 
 export default function Models() {

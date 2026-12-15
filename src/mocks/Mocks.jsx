@@ -345,3 +345,105 @@ export function MockPitchRoom() {
     </div>
   );
 }
+
+// jobagent3mr: the local digest page (jobagent/digest.py). A working-student job is scored rule by rule, every point
+// with its reason, then a motivation letter is written on request and the card is marked "Letter ready".
+const JW = (en, de) => [en, de];
+const JT = {
+  h1: JW('Job digest · 2026-12-15', 'Job-Digest · 2026-12-15'),
+  meta: JW('14 jobs passed your filters, best first; 2 have a letter. Nothing is sent until you approve and click send yourself.',
+    '14 Jobs haben deine Filter bestanden, die besten zuerst; 2 mit Anschreiben. Nichts wird gesendet, bevor du selbst zustimmst.'),
+  search: JW('Search title, company, city', 'Titel, Firma, Ort suchen'), min: JW('Min score', 'Mindestpunkte'),
+  withL: JW('with letter', 'mit Anschreiben'), refs: JW('referral companies', 'Empfehlungsfirmen'), count: JW('14 shown', '14 angezeigt'),
+  writing: JW('Generating motivation letters: 0 ready, 1 still to write (about a minute each). You can keep working; finished letters appear on their cards.',
+    'Anschreiben werden erstellt: 0 fertig, 1 noch zu schreiben (etwa eine Minute pro Stück). Du kannst weiterarbeiten; fertige Anschreiben erscheinen auf ihren Karten.'),
+  done: JW('1 new letter(s) ready, marked “Letter ready” on their cards.', '1 neues Anschreiben fertig, auf seiner Karte mit „Anschreiben fertig“ markiert.'),
+  t1: JW('Working Student Data Engineering (m/f/d)', 'Werkstudent Data Engineering (m/w/d)'),
+  m1: JW('Neckarwerk Analytics · Heilbronn · via Greenhouse', 'Neckarwerk Analytics · Heilbronn · über Greenhouse'),
+  st: JW('new', 'neu'), wline: JW('Letter: writing...', 'Anschreiben: wird geschrieben …'), ready: JW('Letter ready', 'Anschreiben fertig'),
+  flag: JW('Hybrid: ask how many office days', 'Hybrid: nach Bürotagen fragen'),
+  bd: JW('Score breakdown', 'Punkte im Einzelnen'),
+  why: JW('Claude: a close match. The stack is the one you used in Emi and Wanderly, and the office is in Heilbronn.',
+    'Claude: passt gut. Der Stack ist der aus Emi und Wanderly, und das Büro ist in Heilbronn.'),
+  gen: JW('Generate motivation letter', 'Anschreiben erstellen'), fill: JW('Open and fill form', 'Formular öffnen und ausfüllen'),
+  skip: JW('Skip', 'Überspringen'), letter: JW('Cover letter draft (Application: Working Student Data Engineering)', 'Entwurf des Anschreibens (Bewerbung als Werkstudent Data Engineering)'),
+  t2: JW('Tutor for Mathematics (m/f/d)', 'Tutor Mathematik (m/w/d)'),
+  m2: JW('Lernwerk Heilbronn · Heilbronn · via Arbeitsagentur', 'Lernwerk Heilbronn · Heilbronn · über Arbeitsagentur'),
+  flag2: JW('German ad without a fluency demand', 'Deutsche Anzeige ohne Anforderung an fließendes Deutsch'),
+};
+// [factor, points, detail], as jobagent/scoring.py writes them
+const JROWS = [
+  [JW('Skills', 'Skills'), 31, JW('Python, SQL, pandas and Git from your profile', 'Python, SQL, pandas und Git aus deinem Profil')],
+  [JW('Role type', 'Rolle'), 15, JW('Working-student role', 'Werkstudentenstelle')],
+  [JW('Location', 'Ort'), 15, JW('In the Heilbronn area (Heilbronn, 2 km)', 'Im Raum Heilbronn (Heilbronn, 2 km)')],
+  [JW('Hours', 'Stunden'), 5, JW('About 16 h/week', 'Etwa 16 h/Woche')],
+  [JW('Language', 'Sprache'), 10, JW('Ad is in English', 'Anzeige ist auf Englisch')],
+  [JW('Field of study', 'Studienfach'), 5, JW('Mentions computer science, data', 'Nennt Informatik, Daten')],
+  [JW('Freshness', 'Aktualität'), 5, JW('Posted 2 days ago', 'Vor 2 Tagen veröffentlicht')],
+];
+// [rows shown, explanation, button pressed, letter state ('' | 'writing' | 'ready'), ms]
+const JSCRIPT = [[0, 0, 0, '', 900], ...JROWS.map((_, k) => [k + 1, 0, 0, '', 430]), [7, 1, 0, '', 1500], [7, 1, 1, '', 450],
+  [7, 1, 0, 'writing', 2700], [7, 1, 0, 'ready', 4600]];
+const JSTILL = JSCRIPT.length - 1;   // reduced motion: the finished card with its letter
+
+export function MockJobAgent() {
+  const { t, lang } = useLang();
+  const L = lang === 'de' ? 1 : 0, tx = (k) => JT[k][L];
+  const root = useRef(null);
+  const [i, setI] = useState(reduceMotion ? JSTILL : 0);
+  const [vis, setVis] = useState(false);
+  useEffect(() => inView(root.current, setVis), []);
+  useEffect(() => {
+    if (reduceMotion || !vis) return;
+    const id = setTimeout(() => setI((n) => (n + 1) % JSCRIPT.length), JSCRIPT[i][4]);
+    return () => clearTimeout(id);
+  }, [i, vis]);
+  const [shown, why, press, letter] = JSCRIPT[i];
+  const score = JROWS.slice(0, shown).reduce((s, r) => s + r[1], 0);
+  return (
+    <div className="mock mj" ref={root} role="img" aria-label={t('j.aria')}>
+      <div className="mj-page" aria-hidden="true">
+        <b className="mj-h1">{tx('h1')}</b>
+        <p className="mj-meta">{tx('meta')}</p>
+        <div className="mj-filters">
+          <span className="mj-search">{tx('search')}</span>
+          <span>{tx('min')} <i className="mj-sel">60</i></span>
+          <span><i className="mj-box" />{tx('withL')}</span>
+          <span><i className="mj-box" />{tx('refs')}</span>
+          <span className="mj-dim">{tx('count')}</span>
+        </div>
+        <div className={'mj-progress' + (letter ? ' show' : '')}>{letter === 'ready' ? tx('done') : tx('writing')}</div>
+        <div className={'mj-card' + (letter === 'ready' ? ' fresh' : '')}>
+          <div className="mj-top">
+            <div>
+              <b className="mj-title">{tx('t1')}</b>
+              <div className="mj-meta">{tx('m1')}<span className="mj-status">{tx('st')}</span>
+                {letter === 'writing' && <span className="mj-dstate">{tx('wline')}</span>}
+                {letter === 'ready' && <span className="mj-ready">{tx('ready')}</span>}</div>
+            </div>
+            <span className="mj-score">{score}</span>
+          </div>
+          <div><span className="mj-flag">{tx('flag')}</span></div>
+          <p className={'mj-why' + (why ? ' show' : '')}>{tx('why')}</p>
+          <div className="mj-sum">▾ {tx('bd')}</div>
+          <table className="mj-table"><tbody>
+            {JROWS.map(([f, p, d], k) => (
+              <tr key={k} className={k < shown ? 'in' : ''}><td>{f[L]}</td><td className="p">+{p}</td><td>{d[L]}</td></tr>
+            ))}
+          </tbody></table>
+          {letter === 'ready' && <div className="mj-sum mj-letter">▸ {tx('letter')}</div>}
+          <div className="mj-actions">
+            <i className={'mj-btn main' + (press ? ' press' : '')}>{tx('gen')}</i><i className="mj-btn">{tx('fill')}</i><i className="mj-btn">{tx('skip')}</i>
+          </div>
+        </div>
+        <div className="mj-card">
+          <div className="mj-top">
+            <div><b className="mj-title">{tx('t2')}</b><div className="mj-meta">{tx('m2')}<span className="mj-status">{tx('st')}</span></div></div>
+            <span className="mj-score">71</span>
+          </div>
+          <div><span className="mj-flag">{tx('flag2')}</span></div>
+        </div>
+      </div>
+    </div>
+  );
+}

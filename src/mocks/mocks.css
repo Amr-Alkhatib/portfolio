@@ -278,3 +278,40 @@
 .mp-seg{font-size:1.55cqw;color:#6f6b64;padding-top:1cqw;border-top:.45cqw solid #26262b;transition:border-color .4s,color .4s}
 .mp-seg.on{border-top-color:#7fb8a4;color:#f2efe9}
 .mp-seg.miss{border-top-color:#6b2f28;color:#c0786a}
+/* jobagent3mr preview: the local digest page (jobagent/digest.py), in its own colours.
+   Sizes are the page's own pixel values on a 960-wide window: --u is one of those pixels. */
+.mj{--u:calc(100cqw / 960);background:#fafafa;color:#1d1d1f;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.5}
+.mj small{letter-spacing:0}
+.mj-page{width:calc(860*var(--u));margin:0 auto;padding-top:calc(26*var(--u));font-size:calc(14*var(--u))}
+.mj-h1{display:block;font-size:calc(24*var(--u));font-weight:700;line-height:1.2}
+.mj-meta{color:#666;margin:calc(4*var(--u)) 0 0}
+.mj-filters{display:flex;align-items:center;gap:calc(13*var(--u));margin-top:calc(10*var(--u));padding:calc(7*var(--u)) 0;border-bottom:1px solid #eee;font-size:calc(13*var(--u))}
+.mj-search{width:calc(230*var(--u));padding:calc(4*var(--u)) calc(9*var(--u));border:1px solid #c9c9c9;border-radius:calc(7*var(--u));background:#fff;color:#8a8a8a}
+.mj-sel{font-style:normal;display:inline-block;padding:0 calc(14*var(--u)) 0 calc(6*var(--u));border:1px solid #c9c9c9;border-radius:calc(7*var(--u));background:#fff}
+.mj-box{display:inline-block;width:calc(11*var(--u));height:calc(11*var(--u));border:1px solid #8a8a8a;border-radius:calc(3*var(--u));margin-right:calc(5*var(--u));vertical-align:-1px;background:#fff}
+.mj-dim{color:#666}
+.mj-progress{margin-top:calc(8*var(--u));min-height:calc(36*var(--u));box-sizing:border-box;background:#e8f0fe;border:1px solid #b6cbf5;border-radius:calc(8*var(--u));padding:calc(7*var(--u)) calc(12*var(--u));font-size:calc(12.5*var(--u));line-height:1.35;opacity:0;transition:opacity .35s}
+.mj-progress.show{opacity:1}
+.mj-card{background:#fff;border:1px solid #e3e3e3;border-radius:calc(10*var(--u));padding:calc(14*var(--u)) calc(20*var(--u));margin-top:calc(12*var(--u));transition:box-shadow .4s}
+.mj-card.fresh{box-shadow:0 0 0 calc(3*var(--u)) #8fd19e}
+.mj-top{display:flex;justify-content:space-between;align-items:baseline;gap:calc(14*var(--u))}
+.mj-title{display:block;font-size:calc(19*var(--u));line-height:1.25}
+.mj-score{font-size:calc(27*var(--u));font-weight:700;font-variant-numeric:tabular-nums}
+.mj-status{display:inline-block;font-size:calc(11.5*var(--u));padding:0 calc(7*var(--u));border-radius:calc(6*var(--u));background:#e8f0fe;color:#1a4fb8;margin-left:calc(6*var(--u))}
+.mj-dstate{font-size:calc(12*var(--u));color:#1a4fb8;margin-left:calc(5*var(--u))}
+.mj-ready{display:inline-block;font-size:calc(11.5*var(--u));padding:0 calc(7*var(--u));border-radius:calc(6*var(--u));background:#e3f6e8;color:#1e7a35;margin-left:calc(6*var(--u));font-weight:600}
+.mj-flag{display:inline-block;background:#fff4d6;border:1px solid #f0d58a;border-radius:calc(6*var(--u));padding:0 calc(6*var(--u));margin-top:calc(4*var(--u));font-size:calc(12*var(--u))}
+.mj-why{margin:calc(7*var(--u)) 0 0;font-size:calc(13*var(--u));opacity:0;transition:opacity .4s}
+.mj-why.show{opacity:1}
+.mj-sum{font-weight:600;margin-top:calc(6*var(--u));font-size:calc(13.5*var(--u))}
+.mj-table{border-collapse:collapse;margin:calc(4*var(--u)) 0 0;font-size:calc(12.5*var(--u))}
+.mj-table td{padding:calc(1.5*var(--u)) calc(9*var(--u));border-bottom:1px solid #eee;opacity:0;transition:opacity .3s}
+.mj-table td:first-child{padding-left:0}
+.mj-table td.p{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.mj-table tr.in td{opacity:1}
+.mj-letter{color:#1e7a35}
+.mj-actions{display:flex;gap:calc(6*var(--u));margin-top:calc(10*var(--u))}
+.mj-btn{font-style:normal;font-size:calc(12.5*var(--u));padding:calc(4*var(--u)) calc(11*var(--u));border-radius:calc(7*var(--u));border:1px solid #c9c9c9;background:#fff;transition:transform .15s,background .15s}
+.mj-btn.main{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+.mj-btn.press{transform:scale(.94);background:#333}
+@media (prefers-reduced-motion:reduce){.mj *{transition:none!important}}
