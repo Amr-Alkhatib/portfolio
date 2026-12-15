@@ -8,7 +8,7 @@ const stored = () => { try { const t = localStorage.getItem('theme'); return t =
 
 export function ThemeProvider({ children }) {
   const [choice, setChoice] = useState(stored);
-  const [system, setSystem] = useState(() => (light().matches ? 'light' : 'dark'));
+  const [system, setSystem] = useState(() => (typeof window !== 'undefined' && light().matches ? 'light' : 'dark'));
   useEffect(() => {
     const m = light(), on = (e) => setSystem(e.matches ? 'light' : 'dark');
     m.addEventListener('change', on);

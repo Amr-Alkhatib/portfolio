@@ -30,7 +30,7 @@ My personal site: projects, models and experience, in English and German.
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
+npm run build    # production build in dist/, then scripts/prerender.mjs writes the page's HTML into dist/index.html
 ```
 
 Set `VITE_CONTACT_EMAIL` in a local `.env` file (and in Vercel → Settings → Environment Variables) so `/privacy` shows the contact address.

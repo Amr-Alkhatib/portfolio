@@ -77,7 +77,8 @@ function Shell() {
       </main>
       <Contact />
       <Footer />
-      <Consent />
+      {/* not in the build-time copy: without JavaScript nothing loads that needs consent */}
+      {typeof window !== 'undefined' && <Consent />}
     </div>
   );
 }

@@ -8,7 +8,7 @@ const DotGrid = lazy(() => import('./bits/DotGrid.jsx'));
 export default function Backdrop() {
   const { theme } = useTheme();
   const L = theme === 'light';
-  const [live] = useState(() => window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches);
+  const [live] = useState(() => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches);
   return (
     <div className="backdrop" aria-hidden="true">
       <div className="backdrop-light" />

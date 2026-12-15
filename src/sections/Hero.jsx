@@ -18,9 +18,9 @@ export default function Hero() {
       <div className="hero-slot" aria-hidden="true" />
       <div className="wrap hero-row" ref={rest}>
         <div className="intro">
-          <p className="hello" data-in {...html(t('hero.hello'))} />
+          <h1 className="hello" data-in {...html(t('hero.hello'))} />
           <SplitText
-            tag="h1" text={plain(t('hero.h1'))} className="d1 hero-h" splitType="lines" mask effect="rise"
+            tag="h2" text={plain(t('hero.h1'))} className="d1 hero-h" splitType="lines" mask effect="rise"
             delay={90} duration={1.1} ease="power4.out" textAlign="left" trigger="view" threshold={0} rootMargin="0px"
           />
           <span id="hero-h" hidden>{plain(t('hero.h1'))}</span>

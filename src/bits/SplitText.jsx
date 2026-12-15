@@ -417,7 +417,8 @@ const SplitText = ({
         wordWrap: 'break-word',
         color,
         cursor: trigger === 'click' ? 'pointer' : undefined,
-        visibility: ready ? undefined : 'hidden'
+        // the build-time copy (no window) shows the text; in the browser it waits for the split
+        visibility: ready || typeof window === 'undefined' ? undefined : 'hidden'
       }}
     >
       {text}
