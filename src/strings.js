@@ -1,4 +1,5 @@
 // English and German strings. Values may contain a little inline HTML (math spans).
+import { AUTO } from './strings-automation.js';
 export const DICT = {
  "en": {
   "nav.work": "Work",
@@ -168,7 +169,7 @@ export const DICT = {
   "in.back": "Keep scrolling and it goes back together.",
   "in.aria": "Exploded view of a processor chip. Each layer stands for one group of skills.",
   "m.p2": "Here is one you can try.",
-  "foot.made": "Made with React, three.js, GSAP and Lenis. No video files: your device draws the chip.",
+  "foot.made": "Made with React, three.js, GSAP and Lenis. The chip is not a video: your device draws it live.",
   "foot.privacy": "Privacy",
   "foot.consent": "Privacy settings",
   "f.privacy": "Web3Forms delivers your message to my inbox. <a href=\"/privacy#contact-form\">How your data is handled</a>.",
@@ -392,7 +393,7 @@ export const DICT = {
   "in.back": "Weiter scrollen, und er setzt sich wieder zusammen.",
   "in.aria": "Explosionsansicht eines Prozessorchips. Jede Schicht steht für eine Gruppe von Kenntnissen.",
   "m.p2": "Eines davon können Sie hier ausprobieren.",
-  "foot.made": "Gebaut mit React, three.js, GSAP und Lenis. Keine Videodateien: Den Chip zeichnet Ihr Gerät.",
+  "foot.made": "Gebaut mit React, three.js, GSAP und Lenis. Der Chip ist kein Video: Ihr Gerät zeichnet ihn live.",
   "foot.privacy": "Datenschutz",
   "foot.consent": "Datenschutz-Einstellungen",
   "f.privacy": "Web3Forms stellt Ihre Nachricht in mein Postfach zu. <a href=\"/privacy?lang=de#contact-form\">Wie Ihre Daten verarbeitet werden</a>.",
@@ -449,6 +450,8 @@ export const DICT = {
   "w.redesign": "Im November 2026 habe ich das gesamte Frontend neu gebaut, weiterhin ohne Framework und ohne Build-Schritt: ein neues Designsystem, eine Bewegungsebene mit GSAP und Lenis und ein in three.js gezeichneter Taschenkompass, der sich beim Scrollen in seine Teile zerlegt, ein Teil für jeden Faktor der Punktzahl. Damit alles bei 60 Bildern pro Sekunde bleibt, zeichnet ein Web Worker die Höhenlinienkarte, die 3D-Szene entsteht in Leerlaufzeiten, und auf langsamen Geräten senkt die Seite selbst ihre Qualität."
  }
 };
+Object.assign(DICT.en, AUTO.en);
+Object.assign(DICT.de, AUTO.de);
 
 // Functions and short UI strings
 export const STR={

@@ -1,0 +1,22 @@
+/* Demo videos: a 16:9 frame that reserves its space before anything loads (no layout shift),
+   native controls, and one large play button that disappears once the video has started. */
+.vid{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.vid-frame{position:relative;aspect-ratio:16/9;background:#05070F;border-radius:inherit;overflow:hidden}
+.vid-frame video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;background:#05070F}
+.vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:12px;padding:14px 22px 14px 16px;border-radius:999px;border:1px solid rgba(243,207,133,.6);background:rgba(8,11,22,.82);color:#ECEFF7;font:600 15px/1 var(--sans);font-stretch:112.5%;cursor:pointer;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,border-color .2s,transform .2s}
+.vid-play:hover{background:rgba(8,11,22,.94);border-color:#F3CF85}
+.vid-play:focus-visible{outline:3px solid #F3CF85;outline-offset:3px}
+.vid-play .vid-ring{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#E7B85A;color:#0C1124;flex:none}
+.vid-play .vid-ring svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
+.vid-play small{display:block;margin-top:4px;font-weight:500;font-size:12px;font-stretch:100%;color:#A3ABC6}
+.vid-play[hidden]{display:none}
+.vid-note{font-size:13.5px;line-height:1.55;color:var(--text-3)}
+.vid-note a{color:var(--text-2);text-underline-offset:3px}
+.vid details{font-size:14.5px;line-height:1.6;color:var(--text-2)}
+.vid summary{cursor:pointer;font-weight:600;color:var(--text);width:max-content;max-width:100%;border-radius:6px}
+.vid summary::marker{color:var(--gold)}
+.vid-transcript{margin-top:10px;padding:16px 18px;border-radius:14px;background:var(--ink-2);border:1px solid var(--line);max-height:320px;overflow:auto}
+.vid-transcript p{margin:0}
+.vid-transcript p+p{margin-top:8px}
+.vid-transcript time{display:inline-block;min-width:3.2em;margin-right:8px;font-variant-numeric:tabular-nums;color:var(--text-3);font-size:13px}
+@media (max-width:600px){.vid-play{padding:10px 16px 10px 10px;font-size:14px}.vid-play .vid-ring{width:32px;height:32px}.vid-play small{display:none}}

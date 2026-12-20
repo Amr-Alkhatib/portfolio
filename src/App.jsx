@@ -5,6 +5,7 @@ import Stage from './Stage.jsx';
 import Header from './sections/Header.jsx';
 import Hero from './sections/Hero.jsx';
 import Inside from './sections/Inside.jsx';
+import Automation from './sections/Automation.jsx';
 import Work from './sections/Work.jsx';
 import Models from './sections/Models.jsx';
 import Experience from './sections/Experience.jsx';
@@ -22,7 +23,7 @@ function Footer() {
         <span>© 2026 Amr Alkhatib</span>
         <span className="made">{t('foot.made')}</span>
         <span className="foot-links">
-          <a href="#work">{t('nav.work')}</a><a href="#models">{t('nav.models')}</a><a href="#experience">{t('nav.exp')}</a><a href="#top">{t('foot.top')}</a>
+          <a href="#automation">{t('nav.auto')}</a><a href="#work">{t('nav.work')}</a><a href="#models">{t('nav.models')}</a><a href="#experience">{t('nav.exp')}</a><a href="#top">{t('foot.top')}</a>
         </span>
         <span className="foot-links foot-legal">
           <a href={lang === 'de' ? '/privacy?lang=de' : '/privacy'}>{t('foot.privacy')}</a><button type="button" className="foot-btn" onClick={openConsent}>{t('foot.consent')}</button>
@@ -47,6 +48,13 @@ function Shell() {
       try { if (h !== '#top') history.replaceState(null, '', h); } catch (err) { /* sandboxed */ }
     };
     document.addEventListener('click', onClick);
+    // arriving from another page with an address like /#contact: go there once the page has its final layout
+    let hashTimer = 0;
+    const target = location.hash;
+    if (target.length > 1 && /^#[a-z][\w-]*$/i.test(target)) {
+      const go = () => { hashTimer = setTimeout(() => { ScrollTrigger.refresh(); scrollToHash(target); }, 120); };
+      if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+    }
     // quiet reveals for cards and rows, driven by scroll position
     let batch = [];
     if (!reduceMotion) {
@@ -58,7 +66,7 @@ function Shell() {
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     window.addEventListener('load', refresh);
-    return () => { stop(); document.removeEventListener('click', onClick); window.removeEventListener('load', refresh); batch.forEach((b) => b.kill()); };
+    return () => { stop(); clearTimeout(hashTimer); document.removeEventListener('click', onClick); window.removeEventListener('load', refresh); batch.forEach((b) => b.kill()); };
   }, []);
   // text length changes with the language, so re-measure the pinned section
   useEffect(() => { const id = setTimeout(() => ScrollTrigger.refresh(), 60); return () => clearTimeout(id); }, [lang]);
@@ -71,6 +79,7 @@ function Shell() {
       <main>
         <Hero />
         <Inside />
+        <Automation />
         <Work />
         <Models />
         <Experience />

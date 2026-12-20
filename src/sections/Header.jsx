@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.jsx';
 import { useTheme } from '../theme.jsx';
 
-const LINKS = [['#work', 'nav.work'], ['#skills', 'nav.skills'], ['#models', 'nav.models'], ['#experience', 'nav.exp'], ['#contact', 'nav.contact']];
+const LINKS = [['#automation', 'nav.auto'], ['#work', 'nav.work'], ['#skills', 'nav.skills'], ['#models', 'nav.models'], ['#experience', 'nav.exp'], ['#contact', 'nav.contact']];
 
 export const BrandMark = () => (
   <svg className="brand-mark" viewBox="0 0 26 26" aria-hidden="true">

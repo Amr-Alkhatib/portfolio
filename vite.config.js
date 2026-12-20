@@ -34,6 +34,8 @@ export default defineConfig(({ mode }) => {
           privacy: fileURLToPath(new URL('./privacy.html', import.meta.url)),
           // Vercel serves dist/404.html for every address that doesn't exist.
           notfound: fileURLToPath(new URL('./404.html', import.meta.url)),
+          // served as /work/report-automation (cleanUrls in vercel.json)
+          reportAutomation: fileURLToPath(new URL('./work/report-automation.html', import.meta.url)),
         },
       },
     },

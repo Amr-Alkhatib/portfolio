@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report Automation Engine – Python Excel reporting case study | Amr Alkhatib</title>
+<meta name="description" content="Case study: a Python engine that merges two inconsistent sales exports into one reconciled, auditable Excel report. Portfolio demonstration with synthetic data.">
+<meta name="author" content="Amr Alkhatib">
+<link rel="canonical" href="https://amralkhatib.de/work/report-automation">
+<meta name="theme-color" content="#080B16">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amr Alkhatib">
+<meta property="og:title" content="Report Automation Engine – automated, auditable Excel reporting in Python">
+<meta property="og:description" content="Two inconsistent sales exports in, one reconciled Excel report out, every excluded row explained. Portfolio demonstration with synthetic data, not a client deployment.">
+<meta property="og:url" content="https://amralkhatib.de/work/report-automation">
+<meta property="og:image" content="https://amralkhatib.de/media/report-automation/og-v1.1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card of the Python Report Automation Engine demonstration: two messy exports in, one reconciled Excel report out. Synthetic data, not a paid client deployment.">
+<meta property="og:video" content="https://amralkhatib.de/media/report-automation/demo-v1.1-1080.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report Automation Engine – automated, auditable Excel reporting in Python">
+<meta name="twitter:description" content="Two inconsistent sales exports in, one reconciled Excel report out, every excluded row explained. Portfolio demonstration with synthetic data.">
+<meta name="twitter:image" content="https://amralkhatib.de/media/report-automation/og-v1.1.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://amralkhatib.de/work/report-automation#page", "url": "https://amralkhatib.de/work/report-automation", "name": "Report Automation Engine – Python Excel reporting case study | Amr Alkhatib", "description": "Case study: a Python engine that merges two inconsistent sales exports into one reconciled, auditable Excel report. Portfolio demonstration with synthetic data.", "inLanguage": ["en", "de"], "isPartOf": {"@id": "https://amralkhatib.de/#site"}, "author": {"@id": "https://amralkhatib.de/#amr"}, "primaryImageOfPage": "https://amralkhatib.de/media/report-automation/og-v1.1.jpg", "video": {"@id": "https://amralkhatib.de/work/report-automation#demo-video"}, "dateModified": "2026-12-20", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Amr Alkhatib", "item": "https://amralkhatib.de/"}, {"@type": "ListItem", "position": 2, "name": "Report Automation Engine", "item": "https://amralkhatib.de/work/report-automation"}]}}, {"@type": "VideoObject", "@id": "https://amralkhatib.de/work/report-automation#demo-video", "name": "Python Report Automation Engine – full technical demonstration", "description": "A portfolio demonstration with synthetic data: a Python command merges a UTF-8 webshop export and a Windows-1252 ERP export, validates and deduplicates 688 input rows, accepts 650, excludes 38 with reason codes, reconciles every row and writes a four-sheet Excel workbook. Not a client deployment.", "thumbnailUrl": ["https://amralkhatib.de/media/report-automation/demo-v1.1-poster.jpg"], "uploadDate": "2026-12-20", "duration": "PT1M59S", "contentUrl": "https://amralkhatib.de/media/report-automation/demo-v1.1-1080.mp4", "embedUrl": "https://amralkhatib.de/work/report-automation#demo", "inLanguage": "en", "width": 1920, "height": 1080, "isFamilyFriendly": true, "creator": {"@id": "https://amralkhatib.de/#amr"}, "publisher": {"@id": "https://amralkhatib.de/#amr"}}]}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('lang'),l=q==='de'||q==='en'?q:s==='de'||s==='en'?s:'en';d.lang=l;d.dataset.lang=l}catch(e){}</script>
+<style>html,body{background:#080B16;color:#ECEFF7;margin:0}@media (prefers-color-scheme:light){html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#E1E5ED;color:#141B31}}html[data-theme=light],html[data-theme=light] body{background:#E1E5ED;color:#141B31}html[data-lang=en] [lang=de],html[data-lang=de] [lang=en]{display:none}</style>
+<script type="module" src="/src/project/main.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
+<header class="legal-top">
+  <div class="wrap legal-top-row">
+    <a class="legal-home" href="/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span lang="en">Back to amralkhatib.de</span><span lang="de">Zurück zu amralkhatib.de</span></a>
+    <div class="lang" role="group" aria-label="Language / Sprache">
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button><button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case-page">
+
+  <!-- ===== intro ===== -->
+  <section class="wrap cs-hero" aria-labelledby="cs-h1">
+    <p class="cs-eyebrow"><span lang="en">Case study · Portfolio demonstration</span><span lang="de">Fallstudie · Portfolio-Demonstration</span></p>
+    <h1 id="cs-h1">Report Automation Engine</h1>
+      <p class="cs-lede" lang="en">A Python engine that turns two inconsistent sales exports into one reconciled, auditable Excel report, with a single command.</p>
+      <p class="cs-lede" lang="de">Eine Python-Engine, die zwei uneinheitliche Verkaufsexporte mit einem einzigen Befehl zu einem abgestimmten, nachvollziehbaren Excel-Bericht zusammenführt.</p>
+    <aside class="cs-disclose" aria-label="Disclosure" data-aria-en="Disclosure" data-aria-de="Hinweis">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+      <p lang="en"><strong>Portfolio demonstration with synthetic data</strong> for a fictional office-supply company. This is not a paid client deployment. No client results, time savings or cost savings are claimed.</p>
+      <p lang="de"><strong>Portfolio-Demonstration mit synthetischen Daten</strong> für eine fiktive Bürobedarfsfirma. Es ist kein bezahlter Kundeneinsatz. Es werden keine Kundenergebnisse, Zeit- oder Kosteneinsparungen behauptet.</p>
+    </aside>
+    <div class="cs-actions">
+      <a class="btn btn-primary" href="#demo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span lang="en">Watch the demonstration</span><span lang="de">Demonstration ansehen</span></a>
+      <a class="btn btn-ghost" href="/#contact"><span lang="en">Discuss your automation needs</span><span lang="de">Ihren Bedarf besprechen</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <dl class="cs-facts" aria-label="Results of the demonstration run" data-aria-en="Results of the demonstration run" data-aria-de="Ergebnisse des Demonstrationslaufs">
+      <div><dt><span lang="en">input rows</span><span lang="de">Eingabezeilen</span></dt><dd>688</dd></div>
+      <div><dt><span lang="en">accepted</span><span lang="de">übernommen</span></dt><dd>650</dd></div>
+      <div><dt><span lang="en">exceptions, each with a reason code</span><span lang="de">Ausnahmen, jede mit Grundcode</span></dt><dd>38</dd></div>
+      <div><dt><span lang="en">of rows reconciled (688 = 650 + 38)</span><span lang="de">der Zeilen abgestimmt (688 = 650 + 38)</span></dt><dd><span lang="en">100%</span><span lang="de">100&nbsp;%</span></dd></div>
+      <div><dt><span lang="en">automated tests passing</span><span lang="de">automatische Tests bestanden</span></dt><dd>8/8</dd></div>
+    </dl>
+  </section>
+
+  <!-- ===== problem / solution ===== -->
+  <section class="wrap cs-two" aria-labelledby="problem-h">
+    <div>
+      <h2 id="problem-h"><span lang="en">The business problem</span><span lang="de">Das geschäftliche Problem</span></h2>
+      <p lang="en">Many teams build the same report by hand every month. Someone exports orders from the webshop and from the ERP, copies both into a spreadsheet, fixes dates and decimal separators, looks for duplicates and checks the totals again. It is slow, it depends on one person remembering every step, and when a number looks wrong nobody can say quickly which rows were dropped, and why.</p>
+      <p lang="de">Viele Teams bauen jeden Monat denselben Bericht von Hand. Jemand exportiert Bestellungen aus dem Webshop und aus dem ERP, kopiert beides in eine Tabelle, korrigiert Datumsformate und Dezimalzeichen, sucht nach Dubletten und prüft die Summen noch einmal. Das dauert, hängt davon ab, dass eine Person jeden Schritt kennt, und wenn eine Zahl falsch aussieht, kann niemand schnell sagen, welche Zeilen weggefallen sind und warum.</p>
+      <p lang="en">In this demonstration the two exports disagree on almost everything:</p>
+      <p lang="de">In dieser Demonstration unterscheiden sich die beiden Exporte in fast allem:</p>
+      <ul class="cs-list" lang="en">
+        <li><strong>Webshop:</strong> UTF-8, comma-separated, ISO dates (2026-11-21), net amounts with a decimal point.</li>
+        <li><strong>ERP:</strong> Windows-1252, semicolon-separated, German dates (21.11.2026), decimal commas, gross prices including VAT and flagged credit notes.</li>
+      </ul>
+      <ul class="cs-list" lang="de">
+        <li><strong>Webshop:</strong> UTF-8, kommagetrennt, ISO-Datum (2026-11-21), Nettobeträge mit Dezimalpunkt.</li>
+        <li><strong>ERP:</strong> Windows-1252, semikolongetrennt, deutsches Datum (21.11.2026), Dezimalkomma, Bruttopreise inklusive MwSt. und markierte Gutschriften.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 id="solution-h"><span lang="en">The automation solution</span><span lang="de">Die Automatisierung</span></h2>
+      <p lang="en">One command produces the month’s report:</p>
+      <p lang="de">Ein Befehl erzeugt den Monatsbericht:</p>
+      <pre class="cs-code"><code>report-demo run --month 2026-11 --config config/sources.yaml</code></pre>
+      <p lang="en">It reads both sources through a configuration file, checks every row against business rules, removes exact duplicates, holds back conflicting records for a person to decide instead of guessing, converts gross to net with exact decimal arithmetic, checks that every input row is accounted for and writes a four-sheet Excel workbook. If the check fails, the command stops with an error and the last good report is left untouched.</p>
+      <p lang="de">Er liest beide Quellen über eine Konfigurationsdatei, prüft jede Zeile gegen Geschäftsregeln, entfernt exakte Dubletten, stellt widersprüchliche Datensätze zur Entscheidung durch einen Menschen zurück, statt zu raten, rechnet brutto in netto mit exakter Dezimalarithmetik um, prüft, dass jede Eingabezeile erfasst ist, und schreibt eine Excel-Arbeitsmappe mit vier Blättern. Schlägt die Prüfung fehl, bricht der Befehl mit einem Fehler ab, und der letzte gültige Bericht bleibt unverändert.</p>
+      <p class="cs-terminal"><code>PASS: 688 input rows; 650 accepted; 38 excluded<br>Net sales: EUR 134,262.00<br>output/sales_report_2026-11.xlsx</code></p>
+    </div>
+  </section>
+
+  <!-- ===== video ===== -->
+  <section class="wrap cs-video" id="demo" aria-labelledby="demo-h">
+    <h2 id="demo-h"><span lang="en">Full technical demonstration</span><span lang="de">Vollständige technische Demonstration</span></h2>
+    <p class="cs-sub" lang="en">Two minutes, from the raw exports to the recalculated workbook and the test run. Every number on screen comes from the real run.</p>
+      <p class="cs-sub" lang="de">Zwei Minuten, von den Rohexporten bis zur neu berechneten Arbeitsmappe und dem Testlauf. Jede Zahl im Bild stammt aus dem echten Lauf.</p>
+    <figure class="vid cs-vid">
+      <div class="vid-frame">
+        <video controls preload="none" playsinline poster="/media/report-automation/demo-v1.1-poster.webp" width="1920" height="1080" aria-label="Python Report Automation Engine, full technical demonstration, 1 minute 59 seconds" data-aria-en="Python Report Automation Engine, full technical demonstration, 1 minute 59 seconds" data-aria-de="Python Report Automation Engine, vollständige technische Demonstration, 1 Minute 59 Sekunden">
+          <source src="/media/report-automation/demo-v1.1-1080.mp4" type="video/mp4" media="(min-width: 900px)">
+          <source src="/media/report-automation/demo-v1.1-720.mp4" type="video/mp4">
+          <p>Your browser can’t play this video. <a href="/media/report-automation/demo-v1.1-720.mp4">Download it (MP4)</a>.</p>
+        </video>
+        <button class="vid-play" type="button" hidden aria-label="Play the full demonstration, 1 minute 59 seconds, with sound" data-aria-en="Play the full demonstration, 1 minute 59 seconds, with sound" data-aria-de="Die vollständige Demonstration abspielen, 1 Minute 59 Sekunden, mit Ton">
+          <span class="vid-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <span><span lang="en">Play the demonstration</span><span lang="de">Demonstration abspielen</span><small><span lang="en">1:59 · with sound · captions on screen</span><span lang="de">1:59 · mit Ton · Untertitel im Bild</span></small></span>
+        </button>
+      </div>
+      <figcaption>
+        <p class="vid-note" lang="en">English narration with captions burned into the video. Synthetic data, not a client deployment.</p>
+      <p class="vid-note" lang="de">Englischer Sprecher, Untertitel fest im Bild. Synthetische Daten, kein Kundeneinsatz.</p>
+        <details class="vid-details">
+          <summary><span lang="en">Read the transcript</span><span lang="de">Transkript lesen (Englisch)</span></summary>
+          <div class="vid-transcript" lang="en">
+          <p><time>0:00</time>Every month, someone rebuilds the same sales report by hand, from exports that don’t agree.</p>
+          <p><time>0:06</time>This is a portfolio demonstration of a Python engine that does it in one command. It uses synthetic data, not a client deployment.</p>
+          <p><time>0:15</time>The webshop sends UTF-8 with commas, ISO dates and net amounts. The ERP sends Windows-1252, semicolons, German dates, decimal commas, and gross prices including VAT.</p>
+          <p><time>0:29</time>A YAML mapping loads both sources. Every row is validated, exact duplicates are removed, and conflicting records are quarantined.</p>
+          <p><time>0:38</time>Gross becomes net with exact decimal arithmetic, and every row is reconciled before the workbook is written.</p>
+          <p><time>0:45</time>Here is the actual command running on the November dataset. 688 input rows. 650 accepted. 38 excluded.</p>
+          <p><time>0:56</time>Nothing disappears silently. 12 repeated rows, 3 conflicting pairs and 20 invalid rows are excluded, each with a reason code.</p>
+          <p><time>1:05</time>The result: €134,262.00 in synthetic net sales.</p>
+          <p><time>1:12</time>The workbook opens on a summary built from live Excel formulas, with file hashes that trace each input. The exceptions sheet explains every rejected line.</p>
+          <p><time>1:21</time>And the reconciliation check recalculates to PASS: every input row is either accepted or excluded.</p>
+          <p><time>1:29</time>Expected totals come from a separate data generator, and all 8 automated acceptance tests pass.</p>
+          <p><time>1:36</time>If your team rebuilds the same spreadsheet every month, automation gives you a repeatable report, an audit trail for every excluded row, and fewer manual steps.</p>
+          <p><time>1:46</time>I’m Amr Alkhatib. Python automation, data processing and custom software. Visit amralkhatib.de to start a conversation.</p>
+          </div>
+        </details>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== architecture ===== -->
+  <section class="wrap cs-block" aria-labelledby="arch-h">
+    <h2 id="arch-h"><span lang="en">Data processing architecture</span><span lang="de">Architektur der Datenverarbeitung</span></h2>
+    <p class="cs-sub" lang="en">Six steps, in this order. Each step either passes a row on or records exactly why it stopped.</p>
+      <p class="cs-sub" lang="de">Sechs Schritte, in dieser Reihenfolge. Jeder Schritt gibt eine Zeile weiter oder hält genau fest, warum sie gestoppt wurde.</p>
+    <ol class="cs-pipe">
+      <li><b>1</b><h3><span lang="en">Load</span><span lang="de">Laden</span></h3><p lang="en">A YAML mapping describes each source: file, encoding, separator, date format, decimal sign and column names. New sources are configuration, not code.</p>
+      <p lang="de">Eine YAML-Zuordnung beschreibt jede Quelle: Datei, Zeichensatz, Trennzeichen, Datumsformat, Dezimalzeichen und Spaltennamen. Neue Quellen sind Konfiguration, kein Code.</p></li>
+      <li><b>2</b><h3><span lang="en">Validate</span><span lang="de">Prüfen</span></h3><p lang="en">Every row is checked: required fields, date format, reporting month, customer code, active product, quantity and amount rules, including credit notes.</p>
+      <p lang="de">Jede Zeile wird geprüft: Pflichtfelder, Datumsformat, Berichtsmonat, Kundennummer, aktives Produkt, Regeln für Menge und Betrag, auch für Gutschriften.</p></li>
+      <li><b>3</b><h3><span lang="en">Deduplicate</span><span lang="de">Dubletten</span></h3><p lang="en">Identical records are kept once. Records with the same order and product but different values are all held back as conflicts for a person to resolve.</p>
+      <p lang="de">Identische Datensätze bleiben einmal erhalten. Datensätze mit gleicher Bestellung und gleichem Produkt, aber abweichenden Werten werden alle als Konflikt zur Klärung zurückgestellt.</p></li>
+      <li><b>4</b><h3><span lang="en">Convert</span><span lang="de">Umrechnen</span></h3><p lang="en">Gross amounts become net using each row’s VAT rate, with Python’s Decimal type and rounding to the cent. No floating-point drift.</p>
+      <p lang="de">Bruttobeträge werden mit dem MwSt.-Satz jeder Zeile in netto umgerechnet, mit Pythons Decimal-Typ und Rundung auf den Cent. Keine Gleitkomma-Abweichungen.</p></li>
+      <li><b>5</b><h3><span lang="en">Reconcile</span><span lang="de">Abstimmen</span></h3><p lang="en">Per source: rows read = rows accepted + rows excluded. If that doesn’t hold, the run stops with exit code 1 and writes nothing.</p>
+      <p lang="de">Pro Quelle: gelesene Zeilen = übernommene + ausgeschlossene Zeilen. Stimmt das nicht, stoppt der Lauf mit Exit-Code 1 und schreibt nichts.</p></li>
+      <li><b>6</b><h3><span lang="en">Write Excel</span><span lang="de">Excel schreiben</span></h3><p lang="en">Summary, Detail, Exceptions and Reconciliation sheets with live formulas and SHA-256 hashes of the input files. The file is replaced only after a successful run.</p>
+      <p lang="de">Blätter für Übersicht, Details, Ausnahmen und Abstimmung mit echten Formeln und SHA-256-Hashes der Eingabedateien. Die Datei wird erst nach einem erfolgreichen Lauf ersetzt.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== input / output ===== -->
+  <section class="wrap cs-block" aria-labelledby="io-h">
+    <h2 id="io-h"><span lang="en">Input and output examples</span><span lang="de">Beispiele für Ein- und Ausgabe</span></h2>
+    <p class="cs-sub" lang="en">The first rows of the two synthetic exports, exactly as they arrive.</p>
+      <p class="cs-sub" lang="de">Die ersten Zeilen der beiden synthetischen Exporte, genau so, wie sie ankommen.</p>
+    <div class="cs-io">
+      <figure class="cs-file">
+        <figcaption><code>webshop_orders.csv</code><span>UTF-8 · ,</span></figcaption>
+        <pre><code>order_id,created_at,customer,sku,qty,net_total
+1,2026-11-21,C-0036,P001,1,384.00
+2,2026-11-08,C-0014,P002,3,382.00
+3,2026-11-22,C-0055,P006,2,307.00</code></pre>
+      </figure>
+      <figure class="cs-file">
+        <figcaption><code>erp_orders.csv</code><span>Windows-1252 · ;</span></figcaption>
+        <pre><code>Belegnr;Datum;Kunde;Artikel;Menge;Brutto;MwSt-Satz;Storno;…
+1;08.11.2026;C-0031;P003;-2;-34,51;19;J;…
+2;14.11.2026;C-0015;P006;-8;-44,03;19;J;…
+3;27.11.2026;C-0066;P004;-1;-390,32;19;J;…</code></pre>
+      </figure>
+    </div>
+    <p class="cs-sub" lang="en">And the result in the workbook’s Reconciliation sheet, after the formulas were recalculated in LibreOffice Calc:</p>
+      <p class="cs-sub" lang="de">Und das Ergebnis im Abstimmungsblatt der Arbeitsmappe, nachdem LibreOffice Calc die Formeln neu berechnet hat:</p>
+    <div class="legal-table cs-table">
+      <table>
+        <caption class="sr-only"><span lang="en">Reconciliation sheet</span><span lang="de">Abstimmungsblatt</span></caption>
+        <thead><tr><th scope="col"><span lang="en">Source</span><span lang="de">Quelle</span></th><th scope="col"><span lang="en">Rows read</span><span lang="de">Gelesen</span></th><th scope="col"><span lang="en">Accepted</span><span lang="de">Übernommen</span></th><th scope="col"><span lang="en">Excluded</span><span lang="de">Ausgeschlossen</span></th><th scope="col"><span lang="en">of which duplicates</span><span lang="de">davon Dubletten</span></th><th scope="col"><span lang="en">Check</span><span lang="de">Prüfung</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Webshop</th><td>432</td><td>400</td><td>32</td><td>6</td><td class="ok">PASS</td></tr>
+          <tr><th scope="row">Wholesale (ERP)</th><td>256</td><td>250</td><td>6</td><td>6</td><td class="ok">PASS</td></tr>
+          <tr class="tot"><th scope="row"><span lang="en">Total</span><span lang="de">Gesamt</span></th><td>688</td><td>650</td><td>38</td><td>12</td><td class="ok">PASS</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="cs-sum">
+      <div><dt><span lang="en">Total net sales (synthetic)</span><span lang="de">Nettoumsatz gesamt (synthetisch)</span></dt><dd><span lang="en">€134,262.00</span><span lang="de">134.262,00&nbsp;€</span></dd></div>
+      <div><dt><span lang="en">of which credit notes</span><span lang="de">davon Gutschriften</span></dt><dd><span lang="en">−€394.00</span><span lang="de">−394,00&nbsp;€</span></dd></div>
+      <div><dt>Webshop</dt><dd><span lang="en">€84,754.00</span><span lang="de">84.754,00&nbsp;€</span></dd></div>
+      <div><dt>Wholesale (ERP)</dt><dd><span lang="en">€49,508.00</span><span lang="de">49.508,00&nbsp;€</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- ===== validation ===== -->
+  <section class="wrap cs-two" aria-labelledby="val-h">
+    <div>
+      <h2 id="val-h"><span lang="en">Validation, deduplication and reconciliation</span><span lang="de">Validierung, Dubletten und Abstimmung</span></h2>
+      <p lang="en">Nothing disappears silently. Every one of the 38 excluded rows is listed on the Exceptions sheet with its source, its original line number and a reason code, so a person can check or fix it at the source.</p>
+      <p lang="de">Nichts verschwindet stillschweigend. Jede der 38 ausgeschlossenen Zeilen steht im Ausnahmeblatt mit Quelle, ursprünglicher Zeilennummer und Grundcode, damit ein Mensch sie prüfen oder an der Quelle korrigieren kann.</p>
+      <p lang="en">Conflicts are treated differently from duplicates on purpose. When two records for the same order and product disagree, the engine does not pick one: it excludes both and asks for a decision. Of the 38 exclusions, 12 are repeated rows, 6 are three conflicting pairs and 20 are invalid rows.</p>
+      <p lang="de">Konflikte werden bewusst anders behandelt als Dubletten. Wenn zwei Datensätze zur selben Bestellung und zum selben Produkt nicht übereinstimmen, wählt die Engine keinen aus: Sie schließt beide aus und verlangt eine Entscheidung. Von den 38 Ausschlüssen sind 12 wiederholte Zeilen, 6 sind drei widersprüchliche Paare und 20 sind ungültige Zeilen.</p>
+    </div>
+    <div class="legal-table cs-table">
+      <table>
+        <caption class="sr-only"><span lang="en">Excluded rows by reason code</span><span lang="de">Ausgeschlossene Zeilen nach Grundcode</span></caption>
+        <thead><tr><th scope="col"><span lang="en">Reason code</span><span lang="de">Grundcode</span></th><th scope="col"><span lang="en">Rows</span><span lang="de">Zeilen</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>DUPLICATE</code></td><td>12</td></tr>
+          <tr><td><code>CONFLICT</code></td><td>6</td></tr>
+          <tr><td><code>UNKNOWN_SKU</code></td><td>5</td></tr>
+          <tr><td><code>BAD_DATE</code></td><td>4</td></tr>
+          <tr><td><code>MISSING_FIELD</code></td><td>4</td></tr>
+          <tr><td><code>OUT_OF_PERIOD</code></td><td>3</td></tr>
+          <tr><td><code>BAD_QUANTITY</code></td><td>2</td></tr>
+          <tr><td><code>BAD_AMOUNT</code></td><td>1</td></tr>
+          <tr><td><code>BAD_CUSTOMER_CODE</code></td><td>1</td></tr>
+          <tr class="tot"><th scope="row"><span lang="en">Total</span><span lang="de">Gesamt</span></th><td>38</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== tests ===== -->
+  <section class="wrap cs-block" aria-labelledby="tests-h">
+    <h2 id="tests-h"><span lang="en">Automated testing evidence</span><span lang="de">Nachweis durch automatische Tests</span></h2>
+    <p class="cs-sub" lang="en">Expected totals come from a seeded data generator that does not import the pipeline, so the tests compare the engine with an independent source of truth rather than with itself.</p>
+      <p class="cs-sub" lang="de">Die erwarteten Summen stammen aus einem Datengenerator mit festem Seed, der die Pipeline nicht importiert. Die Tests vergleichen die Engine also mit einer unabhängigen Referenz und nicht mit sich selbst.</p>
+    <ol class="cs-tests">
+      <li><code>t1_totals</code><span lang="en">Net totals by channel, category, product, week and credit notes match the expected totals.</span>
+      <span lang="de">Nettosummen nach Kanal, Kategorie, Produkt, Woche und Gutschriften stimmen mit den erwarteten Summen überein.</span><em>PASSED</em></li>
+      <li><code>t2_reconciliation</code><span lang="en">Rows read and accepted per source match; read = accepted + excluded.</span>
+      <span lang="de">Gelesene und übernommene Zeilen pro Quelle stimmen; gelesen = übernommen + ausgeschlossen.</span><em>PASSED</em></li>
+      <li><code>t3_duplicates_conflicts</code><span lang="en">12 duplicates and 6 conflict rows; no repeated keys among accepted rows.</span>
+      <span lang="de">12 Dubletten und 6 Konfliktzeilen; keine doppelten Schlüssel unter den übernommenen Zeilen.</span><em>PASSED</em></li>
+      <li><code>t4_errors</code><span lang="en">The count for every reason code matches.</span>
+      <span lang="de">Die Anzahl für jeden Grundcode stimmt.</span><em>PASSED</em></li>
+      <li><code>t5_formats</code><span lang="en">Windows-1252 text is read correctly; the 3 credit notes are accepted.</span>
+      <span lang="de">Windows-1252-Text wird korrekt gelesen; die 3 Gutschriften werden übernommen.</span><em>PASSED</em></li>
+      <li><code>t6_determinism</code><span lang="en">Two runs on the same data produce the same workbook content.</span>
+      <span lang="de">Zwei Läufe mit denselben Daten ergeben denselben Inhalt der Arbeitsmappe.</span><em>PASSED</em></li>
+      <li><code>t7_fail_loudly</code><span lang="en">A missing file or wrong separator raises an error, exit code 2, and no workbook is written.</span>
+      <span lang="de">Eine fehlende Datei oder ein falsches Trennzeichen führt zu einem Fehler, Exit-Code 2, und es wird keine Arbeitsmappe geschrieben.</span><em>PASSED</em></li>
+      <li><code>t8_cli_and_workbook</code><span lang="en">The command exits 0; four sheets in order; row counts match; the summary uses formulas.</span>
+      <span lang="de">Der Befehl endet mit 0; vier Blätter in der richtigen Reihenfolge; Zeilenzahlen stimmen; die Übersicht nutzt Formeln.</span><em>PASSED</em></li>
+    </ol>
+    <p class="cs-verify" lang="en">Verified on 20 December 2026: <code>8 passed</code> with pytest on Python 3.13 (Linux), and the generated workbook recalculated in LibreOffice Calc with Reconciliation = PASS. Not yet verified in Microsoft Excel or on a hosted CI runner.</p>
+      <p class="cs-verify" lang="de">Geprüft am 20. Dezember 2026: <code>8 passed</code> mit pytest unter Python 3.13 (Linux), und die erzeugte Arbeitsmappe wurde in LibreOffice Calc neu berechnet, mit Abstimmung = PASS. Noch nicht in Microsoft Excel oder auf einem gehosteten CI-Runner geprüft.</p>
+  </section>
+
+  <!-- ===== tech + code ===== -->
+  <section class="wrap cs-two" aria-labelledby="tech-h">
+    <div>
+      <h2 id="tech-h"><span lang="en">Technologies used</span><span lang="de">Eingesetzte Technik</span></h2>
+      <ul class="stack cs-stack" aria-label="Stack">
+        <li>Python 3.12+</li><li>csv &amp; decimal (standard library)</li><li>openpyxl</li><li>PyYAML</li><li>Excel formulas (SUM, SUMIF, IF)</li><li>SHA-256 file hashes</li><li>pytest / unittest</li><li>GitHub Actions workflow</li>
+      </ul>
+      <p lang="en">No pandas: parsing rules are written out explicitly, and the only dependencies are openpyxl and PyYAML. That keeps the engine easy to read, test and run on an ordinary office PC.</p>
+      <p lang="de">Kein pandas: Die Regeln zum Einlesen stehen ausdrücklich im Code, und die einzigen Abhängigkeiten sind openpyxl und PyYAML. So bleibt die Engine leicht zu lesen, zu testen und auf einem normalen Büro-PC auszuführen.</p>
+    </div>
+    <div>
+      <h2 id="code-h"><span lang="en">Source code</span><span lang="de">Quellcode</span></h2>
+      <p lang="en">The repository is not public yet. I’m happy to walk you through the code, the tests and the generated workbook in a short call.</p>
+      <p lang="de">Das Repository ist noch nicht öffentlich. Gern zeige ich Ihnen Code, Tests und die erzeugte Arbeitsmappe in einem kurzen Gespräch.</p>
+      <h2 id="limits-h"><span lang="en">Limits of this demonstration</span><span lang="de">Grenzen dieser Demonstration</span></h2>
+      <p lang="en">Synthetic data only. No database, dashboard, scheduler, web service or real customer data. The workbook’s formulas were checked in LibreOffice Calc, not yet in Microsoft Excel.</p>
+      <p lang="de">Nur synthetische Daten. Keine Datenbank, kein Dashboard, kein Zeitplaner, kein Webdienst und keine echten Kundendaten. Die Formeln der Arbeitsmappe wurden in LibreOffice Calc geprüft, noch nicht in Microsoft Excel.</p>
+    </div>
+  </section>
+
+  <!-- ===== applications ===== -->
+  <section class="wrap cs-block" aria-labelledby="apps-h">
+    <h2 id="apps-h"><span lang="en">Where the same approach applies</span><span lang="de">Wo derselbe Ansatz passt</span></h2>
+    <p class="cs-sub" lang="en">Typical candidates are reports that are rebuilt on a schedule from exports. These are possible uses of the approach, not past projects.</p>
+      <p class="cs-sub" lang="de">Typische Kandidaten sind Berichte, die regelmäßig aus Exporten neu gebaut werden. Das sind mögliche Einsatzfelder des Ansatzes, keine bisherigen Projekte.</p>
+    <ul class="caps-list cs-apps">
+      <li class="cap"><b><span lang="en">Sales reporting</span><span lang="de">Vertriebsberichte</span></b><span lang="en">Webshop, marketplace and ERP orders in one monthly report.</span>
+      <span lang="de">Bestellungen aus Webshop, Marktplatz und ERP in einem Monatsbericht.</span></li>
+      <li class="cap"><b><span lang="en">Finance checks</span><span lang="de">Finanzabgleich</span></b><span lang="en">Matching payment-provider exports against invoices or bookings.</span>
+      <span lang="de">Exporte von Zahlungsanbietern mit Rechnungen oder Buchungen abgleichen.</span></li>
+      <li class="cap"><b><span lang="en">Stock and operations</span><span lang="de">Lager und Betrieb</span></b><span lang="en">Inventory lists from several locations in one consistent format.</span>
+      <span lang="de">Bestandslisten mehrerer Standorte in einem einheitlichen Format.</span></li>
+      <li class="cap"><b><span lang="en">Client reporting</span><span lang="de">Kundenreporting</span></b><span lang="en">Agencies combining exports from several tools into one client report.</span>
+      <span lang="de">Agenturen, die Exporte aus mehreren Tools zu einem Kundenbericht zusammenführen.</span></li>
+      <li class="cap"><b><span lang="en">Admin and HR</span><span lang="de">Verwaltung und Personal</span></b><span lang="en">Timesheets or lists collected from several teams, checked and merged.</span>
+      <span lang="de">Stundenzettel oder Listen mehrerer Teams, geprüft und zusammengeführt.</span></li>
+      <li class="cap"><b><span lang="en">Data quality</span><span lang="de">Datenqualität</span></b><span lang="en">Recurring checks that flag bad rows before they reach a report.</span>
+      <span lang="de">Regelmäßige Prüfungen, die fehlerhafte Zeilen markieren, bevor sie in einen Bericht gelangen.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== contact ===== -->
+  <section class="wrap cs-cta" aria-labelledby="cta-h">
+    <h2 id="cta-h"><span lang="en">Rebuilding the same spreadsheet every month?</span><span lang="de">Bauen Sie jeden Monat dieselbe Tabelle neu?</span></h2>
+    <p lang="en">Tell me which report it is, where the data comes from and what usually goes wrong. Please don’t send real customer or personal data in a first message; a description or an anonymised sample is enough.</p>
+      <p lang="de">Schreiben Sie mir, um welchen Bericht es geht, woher die Daten kommen und was üblicherweise schiefgeht. Bitte senden Sie in der ersten Nachricht keine echten Kunden- oder Personendaten; eine Beschreibung oder ein anonymisiertes Beispiel reicht.</p>
+    <div class="cs-actions">
+      <a class="btn btn-primary" href="/#contact"><span lang="en">Discuss your automation needs</span><span lang="de">Ihren Automatisierungsbedarf besprechen</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="mailto:amr.alkhatib@tum.de?subject=Report%20automation">amr.alkhatib@tum.de</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>© 2026 Amr Alkhatib</span>
+    <span class="foot-links"><a href="/">amralkhatib.de</a><a href="/privacy" lang="en">Privacy</a><a href="/privacy?lang=de" lang="de">Datenschutz</a><a href="#top" lang="en">Back to top</a><a href="#top" lang="de">Nach oben</a></span>
+  </div>
+</footer>
+</body>
+</html>

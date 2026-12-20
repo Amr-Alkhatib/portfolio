@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://amralkhatib.de/</loc><lastmod>2026-12-15</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://amralkhatib.de/</loc><lastmod>2026-12-20</lastmod></url>
+  <url>
+    <loc>https://amralkhatib.de/work/report-automation</loc>
+    <lastmod>2026-12-20</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://amralkhatib.de/media/report-automation/demo-v1.1-poster.jpg</video:thumbnail_loc>
+      <video:title>Python Report Automation Engine – full technical demonstration</video:title>
+      <video:description>Portfolio demonstration with synthetic data: two inconsistent sales exports become one reconciled Excel report. Not a client deployment.</video:description>
+      <video:content_loc>https://amralkhatib.de/media/report-automation/demo-v1.1-1080.mp4</video:content_loc>
+      <video:duration>119</video:duration>
+      <video:publication_date>2026-12-20</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
